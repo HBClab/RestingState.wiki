@@ -1,6 +1,6 @@
-1) I made the overall big changes to code structure
-2) I got rid of a lot of the dicom processing steps, (but left it open for addition in the future)
-3) Not commented all the way through.
+1. I made the overall big changes to code structure
+2. I got rid of a lot of the dicom processing steps, (but left it open for addition in the future)
+3. Not commented all the way through.
 
 Here is some reading based on what I think would be confusing about my coding habits:
 
