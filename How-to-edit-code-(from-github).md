@@ -2,4 +2,4 @@ Since we are all working on the same repository we need to know how to make chan
   
 Before you start working on the code, you need to either fork the project to your own github or update your fork so it is on the same level as master.
 
-![](http://imgur.com/a/9kZxZ) 
+![](http://i.imgur.com/a/9kZxZ) 
