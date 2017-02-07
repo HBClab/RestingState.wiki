@@ -3,4 +3,16 @@ The re-writing will probably be done in phases to make the code more modular.Con
 
 # Guidelines
 ## #1: Functions
-We are going to fit most the code into functions. The code as it stands does have some nice \#\# comments
+We are going to fit most the code into functions. The code as it stands does have some nice demarcations indicating when a certain process is occurring. For example, I pulled this from lines 222-232 in restingStatePreprocess.sh
+
+###### FEAT registration correction ########################################
+    echo "...Fixing FEAT registration QC images."
+
+      #http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FEAT/FAQ
+        #ss: "How can I insert a custom registration into a FEAT analysis?"
+
+    regDir=$preprocDir/reg
+
+    #Remove all FEAT files (after backup), repopulate with proper files
+    cp -r $regDir $preprocDir/regORIG
+    rm -f $regDir/*
