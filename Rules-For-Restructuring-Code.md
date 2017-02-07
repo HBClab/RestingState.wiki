@@ -19,7 +19,7 @@ We are going to fit most the code into functions. The code as it stands does hav
 
 The original creators gave helpful headers such as this one, "FEAT registration correction", to know how the code is naturally split up. For the example in this wiki, we can call this function regFix(). 
 
-After giving the function a name, the next step is to find what files are called into this block of code. Here is the full block of code with the names of files being called **bolded**
+After giving the function a name, the next step is to find what files are called into this block of code. Here is the full block of code for our unstructured regFix() where I marked the input files/directories with (INFI)
 
     ###### FEAT registration correction ########################################
 
@@ -28,7 +28,7 @@ After giving the function a name, the next step is to find what files are called
       #http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FEAT/FAQ
         #ss: "How can I **insert** a custom registration into a FEAT analysis?"
 
-    regDir=$indir/${nuisancefeat}/reg
+    (INFI)regDir=$indir/${nuisancefeat}/reg
 
     #Remove all FEAT files (after backup), repopulate with proper files
     cp -r $regDir $indir/${nuisancefeat}/regORIG
@@ -36,16 +36,19 @@ After giving the function a name, the next step is to find what files are called
     
     ##Copy over appropriate reg directory from melodic.ica or preproc.feat processing
       #If Melodic was run, copy over that version of the registration, otherwise use the portion from preprocessing
-      if [[ $melFlag == 1 ]]; then
+      if [[ (INFI)$melFlag == 1 ]]; then
         ##Melodic was used (-P 2)
           #Copy over "melodic" registration directory
-        cp -r $indir/${melodicfeat}/reg $indir/${nuisancefeat}
+        cp -r (INFI)$indir/${melodicfeat}/reg $indir/${nuisancefeat}
       
       else
         ##Melodic was not used (-P 2a)
           #Copy over "preproc" registration directory
-        cp -r $indir/${preprocfeat}/reg $indir/${nuisancefeat}      
+        cp -r (INFI)$indir/${preprocfeat}/reg $indir/${nuisancefeat}      
       fi
 
     #Backup original design file
-    cp $indir/${nuisancefeat}/design.fsf $indir/${nuisancefeat}/designORIG.fsf
+    cp (INFI)$indir/${nuisancefeat}/design.fsf $indir/${nuisancefeat}/designORIG.fsf
+
+
+The nex
