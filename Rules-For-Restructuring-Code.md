@@ -16,3 +16,7 @@ We are going to fit most the code into functions. The code as it stands does hav
     #Remove all FEAT files (after backup), repopulate with proper files
     cp -r $regDir $preprocDir/regORIG
     rm -f $regDir/*
+
+The original creators gave helpful headers such as this one, "FEAT registration correction", to know how the code is naturally split up. For the example in this wiki, we can call this function regFix(). 
+
+After the name, the next step is to find what files are called into this block of code
