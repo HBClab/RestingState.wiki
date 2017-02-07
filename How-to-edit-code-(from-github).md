@@ -2,6 +2,4 @@ Since we are all working on the same repository we need to know how to make chan
   
 Before you start working on the code, you need to either fork the project to your own github or update your fork so it is on the same level as master.
 
-![code](i.imgur.com/X1WvVG6) 
-
-[[https://github.com/username/repository/blob/master/img/octocat.png|alt=octocat]]
+On your forked repository page you will want to select "New pull request", [see here](http://i.imgur.com/X1WvVG6.png)
