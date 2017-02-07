@@ -73,7 +73,7 @@ Now it's time to see what our function is outputting/doing/producing. I'm going 
     regDir=$indir/${nuisancefeat}/reg
 
     #Remove all FEAT files (after backup), repopulate with proper files
-    cp -r $regDir $indir/${nuisancefeat}/regORIG
+    cp -r $regDir (OUTFI)$indir/${nuisancefeat}/regORIG
     rm -rf $regDir
     
     ##Copy over appropriate reg directory from melodic.ica or preproc.feat processing
@@ -81,13 +81,38 @@ Now it's time to see what our function is outputting/doing/producing. I'm going 
       if [[ $melFlag == 1 ]]; then
         ##Melodic was used (-P 2)
           #Copy over "melodic" registration directory
-        cp -r $indir/${melodicfeat}/reg $indir/${nuisancefeat}
+        cp -r $indir/${melodicfeat}/reg (OUTFI)$indir/${nuisancefeat}
       
       else
         ##Melodic was not used (-P 2a)
           #Copy over "preproc" registration directory
-        cp -r $indir/${preprocfeat}/reg $indir/${nuisancefeat}      
+        cp -r $indir/${preprocfeat}/reg (OUTFI)$indir/${nuisancefeat}      
       fi
 
     #Backup original design file
-    cp $indir/${nuisancefeat}/design.fsf $indir/${nuisancefeat}/designORIG.fsf
+    cp $indir/${nuisancefeat}/design.fsf (OUTFI)$indir/${nuisancefeat}/designORIG.fsf
+
+The output is the reg directory populated with the correct registration files, the designORIG.fsf, and the original registration directory regORIG. Luckily all these files are under the input directory **featdir** making the creation of these files a relatively easy code rewrite. Thus the function would look like the following: 
+
+    function regFix() {
+    local featdir=$1
+    local inreg=$2
+    
+    echo "...Fixing FEAT registration QC images."
+    
+    #backup the original registration into regORIG and destroy reg.
+    cp -r ${featdir}/reg ${featdir}/regORIG ||\
+    { printf "copying the regORIG directory failed, exiting ${FUNCNAME}" && return 1 ;}
+
+    rm -rf ${featdir}/reg
+    
+    #copy the preferred registration files from a user supplied regdir to the user supplied featdir
+    cp -r ${inreg} ${featdir} ||\
+    { printf "copying the reg directory failed, exiting ${FUNCNAME}" && return 1 ;}
+
+    #Backup original design file
+    cp ${featdir}/design.fsf ${featdir}/designORIG.fsf ||\
+    { printf "copying design.fsf failed, exiting ${FUNCNAME}" && return 1 ;}
+    
+    echo "$FUNCNAME completed successfully" && return 0
+    }
