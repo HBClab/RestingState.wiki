@@ -2,4 +2,6 @@ Since we are all working on the same repository we need to know how to make chan
   
 Before you start working on the code, you need to either fork the project to your own github or update your fork so it is on the same level as master.
 
-On your forked repository page you will want to select "New pull request", [see here](http://i.imgur.com/X1WvVG6.png)
+1) On your forked repository page you will want to select "New pull request", [see here](http://i.imgur.com/X1WvVG6.png)
+
+2) Set up the repositories to compare the repositories, where the base fork is your repository, and the head fork is the HBClab repository, [see here](http://i.imgur.com/enKO1Iu.png)
