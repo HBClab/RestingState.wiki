@@ -54,4 +54,7 @@ After giving the function a name, the next step is to find what files are called
 After looking at the files and directories the code presumes exists, we can determine what the inputs to our function regFix are going to be. One big one appears to be the directory where we want the registration to be fixed, so we want $indir/${nuisancefeat} to be represented as an input directory, such as **featdir**. It also appears we are copying a directory from another feat registration, so that would also be an important input, we can name it **inreg**. The other input file design.fsf, I will assume exists and is observable from within **featdir**. 
 
 Now that we know what's going in to our function, we can begin to write some code.
-    
+    function regFix() {
+    local featdir=$1
+    local inreg=$2
+    ....code to be written
