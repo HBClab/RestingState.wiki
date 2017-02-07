@@ -120,3 +120,18 @@ The output is the reg directory populated with the correct registration files, t
 Congrats! the function is made, and be called like this: 
 
     regFix "/subdir/func/nuisancereg.feat" "/subdir/func/preproc.feat"
+
+
+There may be some bits of code that you don't recognize, and that's okay, I'll cover that in another page about being a defensive programmer that loves giving informative error messages. More on that later. 
+
+There is one final step towards creating a function and this arguably the most important, creating the documentation. A whole page can be written about this too, but I'll try to be brief. There can be 8 bits of information useful to anyone wanting to use your function. They are as follows:
+function: the name of your function
+purpose: what does the function do at a high level (conceptual level)?
+input: what files,directories,flags do you pass into the function?
+preconditions: what does the function assume about the input you passed into it?
+output: what does the function produce/make?
+dependencies: what other software/functions does this function need to work properly?
+Used in: where can find this function being used?
+
+With this in mind, we can take a stab at writing the documentation of the function we just created.
+    
