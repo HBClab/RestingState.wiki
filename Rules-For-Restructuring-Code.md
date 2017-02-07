@@ -116,3 +116,7 @@ The output is the reg directory populated with the correct registration files, t
     
     echo "$FUNCNAME completed successfully" && return 0
     }
+
+Congrats! the function is made, and be called like this: 
+
+    regFix "/subdir/func/nuisancereg.feat" "/subdir/func/preproc.feat"
