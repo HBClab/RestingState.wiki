@@ -119,7 +119,7 @@ The output is the reg directory populated with the correct registration files, t
 
 Congrats! the function is made, and be called like this: 
 
-    regFix "/subdir/func/nuisancereg.feat" "/subdir/func/preproc.feat"
+    regFix "/subdir/func/nuisancereg.feat" "/subdir/func/preproc.feat/reg"
 
 
 There may be some bits of code that you don't recognize, and that's okay, I'll cover that in another page about being a defensive programmer that loves giving informative error messages. More on that later. 
@@ -135,3 +135,23 @@ Used in: where can find this function being used?
 
 With this in mind, we can take a stab at writing the documentation of the function we just created.
     
+    ##################
+    #function: regFix
+    ##################
+    #purpose: Copies the reg directory from one featdir to another.
+    ##################
+    #preconditions: feat has been ran on the input directory, and that the gold standard registration exists
+    ##################
+    #input (typical): /subj/func/nuisancereg.feat (a feat directory)
+    #                 /subj/func/preproc.feat/reg (a gold standard registration directory)
+    ##################
+    #output:         /subj/func/nuisancereg.feat/regORIG
+    #                /subj/func/nuisancereg.feat/designORIG.fsf
+    #                /subj/func/nuisancereg.feat/reg/<whatever are the different files>
+    ##################
+    #dependencies: None <besides what comes with standard bash>
+    ##################
+    #Used in: MAIN <the main script that isn't a part of a function>
+    ##################
+
+Now you have some of the tools to begin restructuring the code to a function format! Please see dataPrep.sh and qualityCheck.sh for more examples.
