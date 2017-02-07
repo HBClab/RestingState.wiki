@@ -62,3 +62,32 @@ Now that we know what's going in to our function, we can begin to write some cod
     }
 
 Now it's time to see what our function is outputting/doing/producing. I'm going to paste the original code again, except this time I'm going to mark places that files/directories are being created with a (OUTFI).
+
+     ###### FEAT registration correction ########################################
+
+    echo "...Fixing FEAT registration QC images."
+
+      #http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FEAT/FAQ
+        #ss: "How can I insert a custom registration into a FEAT analysis?"
+
+    regDir=$indir/${nuisancefeat}/reg
+
+    #Remove all FEAT files (after backup), repopulate with proper files
+    cp -r $regDir $indir/${nuisancefeat}/regORIG
+    rm -rf $regDir
+    
+    ##Copy over appropriate reg directory from melodic.ica or preproc.feat processing
+      #If Melodic was run, copy over that version of the registration, otherwise use the portion from preprocessing
+      if [[ $melFlag == 1 ]]; then
+        ##Melodic was used (-P 2)
+          #Copy over "melodic" registration directory
+        cp -r $indir/${melodicfeat}/reg $indir/${nuisancefeat}
+      
+      else
+        ##Melodic was not used (-P 2a)
+          #Copy over "preproc" registration directory
+        cp -r $indir/${preprocfeat}/reg $indir/${nuisancefeat}      
+      fi
+
+    #Backup original design file
+    cp $indir/${nuisancefeat}/design.fsf $indir/${nuisancefeat}/designORIG.fsf
