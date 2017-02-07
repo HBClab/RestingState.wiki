@@ -26,7 +26,7 @@ After giving the function a name, the next step is to find what files are called
     echo "...Fixing FEAT registration QC images."
 
       #http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/FEAT/FAQ
-        #ss: "How can I insert a custom registration into a FEAT analysis?"
+        #ss: "How can I **insert** a custom registration into a FEAT analysis?"
 
     regDir=$indir/${nuisancefeat}/reg
 
