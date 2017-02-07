@@ -51,4 +51,4 @@ After giving the function a name, the next step is to find what files are called
     cp (INFI)$indir/${nuisancefeat}/design.fsf $indir/${nuisancefeat}/designORIG.fsf
 
 
-The nex
+After looking at the files and directories the code presumes exists, we can determine what the inputs to our function regFix are going to be. One big one appears to be the directory where we want the registration to be fixed, so we want $indir/${nuisancefeat} to be represented as an input directory, such as **featdir**
