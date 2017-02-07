@@ -5,3 +5,10 @@ Before you start working on the code, you need to either fork the project to you
 1) On your forked repository page you will want to select "New pull request", [see here](http://i.imgur.com/X1WvVG6.png)
 
 2) Set up the repositories to compare the repositories, where the base fork is your repository, and the head fork is the HBClab repository, [see here](http://i.imgur.com/enKO1Iu.png)
+note: if what you see is in the image, then you're good to go, otherwise you will create a pull request and merge it with your repository
+
+3) Now that your code is up to date, you want to get it on your laptap/desktop/machine so you can make changes.
+   You can clone/download your code selecting clone or download, [see here](http://imgur.com/a/m2hfC) (I recommend clone)
+   I am more accustomed to using the terminal at this point, so I would clone the repository as such:
+    git clone https://github.com/jdkent/RestingState.git
+
