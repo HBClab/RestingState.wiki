@@ -155,3 +155,39 @@ With this in mind, we can take a stab at writing the documentation of the functi
     ##################
 
 Now you have some of the tools to begin restructuring the code to a function format! Please see dataPrep.sh and qualityCheck.sh for more examples.
+
+Definition of how to fill out parameters
+
+    ##################
+    #function: <function name>
+    ##################
+    #purpose: <what specific task does this function complete?>
+    ##################
+    #preconditions: <what about the inputs do we assume?>
+    ##################
+    #input (typical): <what inputs does the function take in?>
+    ##################
+    #output: <what files the function creates or what output it returns>
+    ##################
+    #dependencies: <what software/other functions are required for this function to run>
+    ##################
+    #Used in: <where is this function called? in another function or in the main portion of the script?>
+    ##################
+
+Template
+
+    ##################
+    #function:
+    ##################
+    #purpose:
+    ##################
+    #preconditions:
+    ##################
+    #input (typical): 
+    ##################
+    #output:
+    ##################
+    #dependencies: 
+    ##################
+    #Used in: 
+    ##################
