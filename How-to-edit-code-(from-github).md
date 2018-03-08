@@ -17,10 +17,11 @@ note: if what you see is in the image, then you're good to go, otherwise you wil
 
 
 5) now on the terminal do this
-
+```
     git add <filename>
     git commit -m <message about what you did>
     git push origin master
+```
 that last message pushes the changes to your forked repository.
 
 6) Finally, you want to submit a pull request to change the original HBClab repository, You will submit a new pull request, where the HBClab is the basefork and the headfork is your repository. Then I will fold the change into the hbc lab repository
