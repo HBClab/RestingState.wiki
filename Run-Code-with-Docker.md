@@ -60,7 +60,7 @@ hbclab/restingstate \
   --compcor
 ```
 
-and if you didn't want to patch your local code in, just remove `-v /path/to/RestingState:/opt/RestingState`
+and if you didn't want to patch your local code in, remove `-v /path/to/RestingState:/opt/RestingState`
 ```
 docker run -it \
 -v /path/to/ds005:/data \
