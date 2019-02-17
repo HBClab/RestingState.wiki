@@ -76,6 +76,7 @@ hbclab/restingstate \
 
 
 ### Example #2: Running docker image with compcor_global option on CREST data, patching in cloned local scripts
+* Steps 1 and 2 are shown below for a single subject. Create a loop script to run the same command on a list of subjects. 
 
 **1. Run preprocessing, nuisance regression, and extract timeseries data from roi's in roi_list**
 ```
