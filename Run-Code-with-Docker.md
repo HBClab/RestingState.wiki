@@ -11,7 +11,7 @@ This guide will set you up to run the code via docker.
 
 3. Run the image.
 
-### Example
+### Example #1 
 
 I have a bid(ish) organized dataset like so
 ```
@@ -72,4 +72,42 @@ hbclab/restingstate \
   --t1_mask=/data/derivatives/bet/sub-01/anat/sub-01_desc-brainmask_T1w.nii.gz \
   --roiList=/data/derivatives/data/roi_list.txt \
   --compcor
+```
+
+
+### Example #2: Running docker image with compcor_global option on CREST data, patching in cloned local scripts
+
+**1. Run preprocessing, nuisance regression, and extract timeseries data from roi's in roi_list**
+```
+docker run -it \
+-v /Volumes/vosslabhpc/Projects/CREST:/data \
+-v /Users/mwvoss/bin/RestingState:/opt/RestingState \
+hbclab/restingstate \
+   --epi=/data/sub-AMBI003/func/sub-AMBI003_task-rest_bold.nii.gz \
+   --t1=/data/derivatives/fmriprep/sub-AMBI003/anat/sub-AMBI003_desc-preproc_T1w.nii.gz \
+   --t1_mask=/data/derivatives/fmriprep/sub-AMBI003/anat/sub-AMBI003_desc-brain_mask.nii.gz \
+   --roiList=/data/derivatives/rois/roi_list.txt \
+   --compcor_global
+```
+
+**2. Running additional seeds by calling only seedVoxelCorrelation**
+```
+docker run -it \
+-v /Volumes/vosslabhpc/Projects/CREST:/data \
+--entrypoint /opt/RestingState/seedVoxelCorrelation.sh \
+hbclab/restingstate \
+    --epi=/data/derivatives/rsOut/sub-AMBI003/nuisanceRegression/compcor_global/nonfiltered_smooth_data_bp_res4d_normandscaled.nii.gz \
+    --motionscrub \
+    --roiList=/data/derivatives/rois/roi_list.txt \
+    --compcor_global
+```
+
+**3. Extracting roi-roi correlations for each subject with run_getroicorrs-shell-wrapper.sh**
+```
+docker run -it \
+-v /Users/mwvoss/bin/RestingState:/opt/RestingState \
+-v /Volumes/vosslabhpc/Projects/CREST:/data \
+--entrypoint /opt/RestingState/run_getroicorrs-shell-wrapper.sh \
+hbclab/restingstate 
+    
 ```
