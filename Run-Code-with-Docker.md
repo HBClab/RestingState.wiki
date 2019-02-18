@@ -80,12 +80,14 @@ hbclab/restingstate \
 
 **1. Run preprocessing, nuisance regression, and extract timeseries data from roi's in roi_list**
 
-**Using docker container (following from steps above about how to pull it):**
+**Using docker container (following from steps above about how to pull it):**  
+Note that here and all examples below, `hbclab/restingstate:vX.Y.Z` refers to the docker container version, so X,Y,Z should be replaced with the specific version of the container you intend to use. Available versions can be viewed here: https://hub.docker.com/r/hbclab/restingstate/tags 
+
 ```
 docker run -it \
 -v /Volumes/vosslabhpc/Projects/CREST:/data \
 -v /Users/mwvoss/bin/RestingState:/opt/RestingState \
-hbclab/restingstate:v0.3.0 \
+hbclab/restingstate:vX.Y.Z \
    --epi=/data/sub-AMBI003/func/sub-AMBI003_task-rest_bold.nii.gz \
    --t1=/data/derivatives/fmriprep/sub-AMBI003/anat/sub-AMBI003_desc-preproc_T1w.nii.gz \
    --t1_mask=/data/derivatives/fmriprep/sub-AMBI003/anat/sub-AMBI003_desc-brain_mask.nii.gz \
@@ -106,7 +108,7 @@ Here is an example of the contents of roi_list.txt:
 docker run -it \
 -v /Volumes/vosslabhpc/Projects/CREST:/data \
 -v /Users/mwvoss/bin/RestingState:/opt/RestingState \
-hbclab/restingstate:v0.3.0 \
+hbclab/restingstate:vX.Y.Z \
    --epi=/data/sub-AMBI003/func/sub-AMBI003_task-rest_bold.nii.gz \
    --t1=/data/derivatives/fmriprep/sub-AMBI003/anat/sub-AMBI003_desc-preproc_T1w.nii.gz \
    --t1_mask=/data/derivatives/fmriprep/sub-AMBI003/anat/sub-AMBI003_desc-brain_mask.nii.gz \
@@ -121,7 +123,7 @@ hbclab/restingstate:v0.3.0 \
 docker run -it \
 -v /Volumes/vosslabhpc/Projects/CREST:/data \
 --entrypoint /opt/RestingState/seedVoxelCorrelation.sh \
-hbclab/restingstate:v0.3.0 \
+hbclab/restingstate:vX.Y.Z \
     --epi=/data/derivatives/rsOut/sub-AMBI003/nuisanceRegression/compcor_global/nonfiltered_smooth_data_bp_res4d_normandscaled.nii.gz \
     --motionscrub \
     --roiList=/data/derivatives/rois/roi_list.txt \
@@ -134,7 +136,7 @@ hbclab/restingstate:v0.3.0 \
 docker run -it \
 -v /Volumes/vosslabhpc/Projects/CREST:/data \
 --entrypoint /opt/RestingState/run_getroicorrs_shell_wrapper.sh \
-hbclab/restingstate:v0.3.0 /data/derivatives/rsOut/ /data/derivatives/sublists/sublist.txt /data/derivatives/sublists/sublist_rois.txt    
+hbclab/restingstate:vX.Y.Z /data/derivatives/rsOut/ /data/derivatives/sublists/sublist.txt /data/derivatives/sublists/sublist_rois.txt    
 ```
 
 Note there are three path arguments passed into the shell wrapper, from perspective of docker container:  
