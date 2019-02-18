@@ -81,6 +81,7 @@ hbclab/restingstate \
 **1. Run preprocessing, nuisance regression, and extract timeseries data from roi's in roi_list**
 
 **Using docker container (following from steps above about how to pull it):**  
+  
 Note that here and all examples below, `hbclab/restingstate:vX.Y.Z` refers to the docker container version, so X,Y,Z should be replaced with the specific version of the container you intend to use. Available versions can be viewed here: https://hub.docker.com/r/hbclab/restingstate/tags 
 
 ```
