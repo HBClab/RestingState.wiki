@@ -137,7 +137,8 @@ docker run -it \
 hbclab/restingstate:v0.3.0 /data/derivatives/rsOut/ /data/derivatives/sublists/sublist.txt /data/derivatives/sublists/sublist_rois.txt    
 ```
 
-* Three path arguments passed into the shell wrapper, from perspective of docker container:
+Note there are three path arguments passed into the shell wrapper, from perspective of docker container:  
+  
 1. Parent directory where output of these scripts has gone   
   
 2. Path to a text file listing subjects one per new line. Here is an example of its contents:  
