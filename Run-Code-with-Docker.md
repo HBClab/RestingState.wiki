@@ -140,7 +140,7 @@ hbclab/restingstate:v0.3.0 /data/derivatives/rsOut/ /data/derivatives/sublists/s
 * Three path arguments passed into the shell wrapper, from perspective of docker container:
 1. Parent directory where output of these scripts has gone   
   
-2. Path to a text file listing subjects one per new line. Here is an example:  
+2. Path to a text file listing subjects one per new line. Here is an example of its contents:  
 ```
 sub-AMBI002
 sub-AMBI003
@@ -149,7 +149,7 @@ sub-AMBI006
 sub-AMBI007
 ```
   
-3. Path to an roi list, one per new line, without nifti extensions. Here is an example:  
+3. Path to an roi list, one per new line, without nifti extensions. Here is an example of its contents:  
 ```
 AH_MTL_HF
 AH_MTL_HF_Rhemi
