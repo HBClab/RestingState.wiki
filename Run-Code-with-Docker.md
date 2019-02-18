@@ -4,7 +4,8 @@ This guide will set you up to run the code via docker.
 
 1. [download docker on your machine](https://docs.docker.com/install/)  
 
-2a. via the commandline, type `docker pull hbclab/restingstate`.  
+2a. via the commandline, type `docker pull hbclab/restingstate:vX.Y.Z`. X,Y,Z should be replaced with the specific version of the container you intend to use. Available versions can be viewed here: https://hub.docker.com/r/hbclab/restingstate/tags  
+   
 2b. If the above doesn't work (I haven't set it up yet). you need to:
   - clone the repository: `git clone https://github.com/HBClab/RestingState.git`
   - build the docker image (while in the same directory as the Dockerfile: `docker build -t hbclab/restingstate .`
