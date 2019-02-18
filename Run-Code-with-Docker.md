@@ -79,11 +79,13 @@ hbclab/restingstate \
 * Steps 1 and 2 are shown below for a single subject. Create a loop script to run the same command on a list of subjects. 
 
 **1. Run preprocessing, nuisance regression, and extract timeseries data from roi's in roi_list**
+
+**Using docker container (following from steps above about how to pull it):**
 ```
 docker run -it \
 -v /Volumes/vosslabhpc/Projects/CREST:/data \
 -v /Users/mwvoss/bin/RestingState:/opt/RestingState \
-hbclab/restingstate \
+hbclab/restingstate:v0.3.0 \
    --epi=/data/sub-AMBI003/func/sub-AMBI003_task-rest_bold.nii.gz \
    --t1=/data/derivatives/fmriprep/sub-AMBI003/anat/sub-AMBI003_desc-preproc_T1w.nii.gz \
    --t1_mask=/data/derivatives/fmriprep/sub-AMBI003/anat/sub-AMBI003_desc-brain_mask.nii.gz \
@@ -91,12 +93,35 @@ hbclab/restingstate \
    --compcor_global
 ```
 
+Here is an example of the contents of roi_list.txt:
+```
+/data/derivatives/rois/AH_MTL_HF.nii.gz
+/data/derivatives/rois/AH_MTL_HF_Rhemi.nii.gz
+/data/derivatives/rois/UIUC_DMN_core.nii.gz
+```
+
+
+**The same call but patching in local code (assuming it's up to date or you're testing a feature branch):**
+```
+docker run -it \
+-v /Volumes/vosslabhpc/Projects/CREST:/data \
+-v /Users/mwvoss/bin/RestingState:/opt/RestingState \
+hbclab/restingstate:v0.3.0 \
+   --epi=/data/sub-AMBI003/func/sub-AMBI003_task-rest_bold.nii.gz \
+   --t1=/data/derivatives/fmriprep/sub-AMBI003/anat/sub-AMBI003_desc-preproc_T1w.nii.gz \
+   --t1_mask=/data/derivatives/fmriprep/sub-AMBI003/anat/sub-AMBI003_desc-brain_mask.nii.gz \
+   --roiList=/data/derivatives/rois/roi_list.txt \
+   --compcor_global
+```
+
+
+
 **2. Running additional seeds by calling only seedVoxelCorrelation**
 ```
 docker run -it \
 -v /Volumes/vosslabhpc/Projects/CREST:/data \
 --entrypoint /opt/RestingState/seedVoxelCorrelation.sh \
-hbclab/restingstate \
+hbclab/restingstate:v0.3.0 \
     --epi=/data/derivatives/rsOut/sub-AMBI003/nuisanceRegression/compcor_global/nonfiltered_smooth_data_bp_res4d_normandscaled.nii.gz \
     --motionscrub \
     --roiList=/data/derivatives/rois/roi_list.txt \
@@ -104,11 +129,31 @@ hbclab/restingstate \
 ```
 
 **3. Extracting roi-roi correlations for each subject with run_getroicorrs-shell-wrapper.sh**
+
 ```
 docker run -it \
--v /Users/mwvoss/bin/RestingState:/opt/RestingState \
 -v /Volumes/vosslabhpc/Projects/CREST:/data \
---entrypoint /opt/RestingState/run_getroicorrs-shell-wrapper.sh \
-hbclab/restingstate 
-    
+--entrypoint /opt/RestingState/run_getroicorrs_shell_wrapper.sh \
+hbclab/restingstate:v0.3.0 /data/derivatives/rsOut/ /data/derivatives/sublists/sublist.txt /data/derivatives/sublists/sublist_rois.txt    
 ```
+
+* Three path arguments passed into the shell wrapper, from perspective of docker container:
+1. Parent directory where output of these scripts has gone   
+  
+2. Path to a text file listing subjects one per new line. Here is an example:  
+```
+sub-AMBI002
+sub-AMBI003
+sub-AMBI005
+sub-AMBI006
+sub-AMBI007
+```
+  
+3. Path to an roi list, one per new line, without nifti extensions. Here is an example:  
+```
+AH_MTL_HF
+AH_MTL_HF_Rhemi
+UIUC_DMN_core
+```
+
+
